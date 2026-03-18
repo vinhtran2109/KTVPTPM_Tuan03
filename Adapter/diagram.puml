@@ -1,0 +1,15 @@
+@startuml
+interface JSONService {
+  +sendJSON(data)
+}
+class XMLService {
+  +sendXML(xml)
+}
+class JSONToXMLAdapter {
+  -xmlService : XMLService
+  +sendJSON(data)
+}
+
+JSONService <|.. JSONToXMLAdapter
+JSONToXMLAdapter --> XMLService : uses
+@enduml

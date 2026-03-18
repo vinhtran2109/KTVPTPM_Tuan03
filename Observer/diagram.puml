@@ -1,0 +1,35 @@
+@startuml
+class Subject {
+  -observers : List<Observer>
+  +attach(o)
+  +detach(o)
+  +notifyObservers()
+}
+interface Observer {
+  +update(subject)
+}
+class Stock {
+  -symbol
+  -price
+  +setPrice(p)
+}
+class Task {
+  -title
+  -status
+  +setStatus(s)
+}
+class Investor {
+  -name
+  +update(subject)
+}
+class Member {
+  -name
+  +update(subject)
+}
+
+Subject <|-- Stock
+Subject <|-- Task
+Observer <|.. Investor
+Observer <|.. Member
+Subject o-- "0..*" Observer : observers
+@enduml

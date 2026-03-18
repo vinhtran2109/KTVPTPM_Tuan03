@@ -1,0 +1,21 @@
+@startuml
+interface Component {
+  +display(indent)
+}
+class FileLeaf {
+  -name
+  -data
+  +display(indent)
+}
+class Folder {
+  -name
+  -children : List<Component>
+  +add(c)
+  +remove(c)
+  +display(indent)
+}
+
+Component <|.. FileLeaf
+Component <|.. Folder
+Folder "1" *-- "*" Component : children
+@enduml
